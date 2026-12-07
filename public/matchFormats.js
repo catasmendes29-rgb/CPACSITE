@@ -32,7 +32,10 @@ export function competitionOptions(level) {
     ],
     Sub15: [{ name: "Campeonato Distrital Sub15", label: "Distrital Sub15", format: 11 }],
     Sub17: [{ name: "Campeonato Distrital Sub17", label: "Distrital Sub17", format: 11 }],
-    Sub19: [{ name: "Campeonato Nacional Sub19 - II Divisão", label: "Nacional Sub19 - II Divisão", format: 11 }],
+    Sub19: [
+      { name: "Campeonato Nacional Sub19 - II Divisão", label: "Nacional Sub19 - II Divisão", format: 11 },
+      { name: "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase", label: "Nacional Sub19 - II Divisão - 2.ª Fase", format: 11 },
+    ],
   };
   return options[level] || [];
 }
