@@ -32,3 +32,16 @@ export function upcomingMatches(matches, today = lisbonToday()) {
 export function calendarDate(date) {
   return date.split("-").reverse().join("/");
 }
+
+export function sortMatchHistory(matches) {
+  return matches.slice().sort((a, b) => {
+    const season = String(b.season || "").localeCompare(String(a.season || ""));
+    if (season) return season;
+    const dateA = /^\d{4}-\d{2}-\d{2}$/.test(a.date || "") ? a.date : "";
+    const dateB = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? b.date : "";
+    return dateB.localeCompare(dateA)
+      || (dateA && dateB ? String(b.time || "").localeCompare(String(a.time || "")) : 0)
+      || (Number.parseInt(String(b.round || "").replace(/^J/i, ""), 10) || 0)
+        - (Number.parseInt(String(a.round || "").replace(/^J/i, ""), 10) || 0);
+  });
+}
