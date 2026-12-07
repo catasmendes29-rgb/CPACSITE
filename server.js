@@ -57,8 +57,11 @@ async function mergeBundledPlayerPhotos(db) {
 }
 async function mergeBundledCalendar(db) {
   if (bundledCalendar === undefined) {
-    const file = path.join(__dirname, "data", "calendar.json");
-    bundledCalendar = await exists(file) ? JSON.parse(await readFile(file, "utf8")) : null;
+    bundledCalendar = { matches: [] };
+    for (const name of ["calendar.json", "calendar-sub19-phase2.json"]) {
+      const file = path.join(__dirname, "data", name);
+      if (await exists(file)) bundledCalendar.matches.push(...JSON.parse(await readFile(file, "utf8")).matches);
+    }
   }
   return bundledCalendar ? mergeCalendar(db, bundledCalendar) : false;
 }
