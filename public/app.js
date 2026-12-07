@@ -31,7 +31,7 @@ const state = {
 
 import { playerMatchHistory } from "./playerHistory.js?v=20261016-sub13-views2";
 import { createDelegateSession } from "./delegateSession.js?v=20261105-devices1";
-import { upcomingMatches, calendarDate, lisbonToday, calendarChoices, calendarMatchesOnDate } from "./calendarView.js?v=20261028-choice3";
+import { upcomingMatches, calendarDate, lisbonToday, calendarChoices, calendarMatchesOnDate, sortMatchHistory } from "./calendarView.js?v=20261207-history";
 import { MATCH_TEAMS, TEAM_VIEWS, teamView, matchesTeamView, availableFormats, matchFormat, competitionOptions, competitionDefinition, competitionLabel } from "./matchFormats.js?v=20261016-sub13-views2";
 
 function readStoredUser() {
@@ -1007,7 +1007,7 @@ function renderDataPage() {
   const calendar = upcomingMatches(matches);
   renderCalendar(calendar);
   const calendarIds = new Set(calendar.map(match => match.id));
-  const groups = matches.filter(match => !calendarIds.has(match.id)).reduce((map, match) => {
+  const groups = sortMatchHistory(matches.filter(match => !calendarIds.has(match.id))).reduce((map, match) => {
     const competition = match.competition || "Sem competição";
     if (!map.has(competition)) map.set(competition, []);
     map.get(competition).push(match);
