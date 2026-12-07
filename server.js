@@ -1,10 +1,12 @@
 import http from "node:http";
 import { copyFile, readFile, writeFile, mkdir, stat } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { syncZerozeroResults } from "./src/zerozero/zerozeroSync.js";
 import { createDriveStore } from "./src/drive/driveStore.js";
-import { applyMatchControl } from "./src/live/matchControls.js";
+import { applyMatchControl, closeExpiredMatches } from "./src/live/matchControls.js";
+import { assertMatchDevice, claimMatchDevice } from "./src/live/delegateAccess.js";
 import { MATCH_TEAMS, availableFormats, matchFormat, competitionDefinition } from "./public/matchFormats.js";
 import { mergeCalendar } from "./src/calendar/calendar.js";
 
@@ -786,9 +788,10 @@ async function loadDb() {
   const changedShape = ensureBaseShape(db);
   const changedPhotos = await mergeBundledPlayerPhotos(db);
   const changedSeed = await mergeBundledSeasonSeed(db);
+  const changedExpired = closeExpiredMatches(db);
   const changedResults = syncFinishedLiveResults(db);
   const changedCalendar = await mergeBundledCalendar(db);
-  if (changedReset || changedShape || changedPhotos || changedSeed || changedResults || changedCalendar) {
+  if (changedReset || changedShape || changedPhotos || changedSeed || changedExpired || changedResults || changedCalendar) {
     db.meta.migratedAt = new Date().toISOString();
     await saveDb(db);
   }
@@ -796,6 +799,7 @@ async function loadDb() {
 }
 
 async function saveDb(db) {
+  closeExpiredMatches(db);
   await mergeBundledCalendar(db);
   syncFinishedLiveResults(db);
   db.meta.updatedAt = new Date().toISOString();
@@ -864,7 +868,7 @@ function syncFinishedLiveResults(db) {
 
 function applyEventToLive(db, event) {
   ensureLiveGames(db);
-  const live = db.liveGames[event.matchId] || db.live;
+  const live = db.liveGames[event.matchId] || (db.live?.matchId === event.matchId ? db.live : null);
   if (!live) return;
   if (event.team === "Casa Pia" && event.type === "Golo") live.homeScore += 1;
   if (event.team === "Adversário" && event.type === "Golo") live.awayScore += 1;
@@ -980,6 +984,7 @@ async function exportXlsx(db) {
 
 async function api(req, res, url) {
   let db = await loadDb();
+  const deviceId = typeof req.headers["x-delegate-device"] === "string" ? req.headers["x-delegate-device"].slice(0, 128) : "";
 
   if (req.method === "GET" && url.pathname === "/api/bootstrap") {
     ensureLiveGames(db);
@@ -1070,17 +1075,28 @@ async function api(req, res, url) {
 
   if (req.method === "POST" && url.pathname === "/api/match-control") {
     const body = await readBody(req);
+    assertMatchDevice(db, body.matchId, deviceId);
     const eventCount = db.events.length;
     let event;
     try { event = applyMatchControl(db, body.matchId, body.control); }
     catch (error) { send(res, 400, { error: error.message }); return; }
-    if (db.events.length !== eventCount) await saveDb(db);
+    const claimed = claimMatchDevice(db, body.matchId, deviceId);
+    if (db.events.length !== eventCount || claimed) await saveDb(db);
     send(res, 200, { ...db, event, currentMatch: currentMatch(db) });
     return;
   }
 
   if (req.method === "POST" && url.pathname === "/api/live") {
     const body = await readBody(req);
+    if (!body.matchId || !db.matches.some(match => match.id === body.matchId)) { send(res, 400, { error: "Indica o jogo desta ficha." }); return; }
+    assertMatchDevice(db, body.matchId, deviceId);
+    const previous = db.liveGames?.[body.matchId] || (db.live?.matchId === body.matchId ? db.live : null);
+    if (body.reset && (previous?.liveEnded || previous?.homeScore || previous?.awayScore
+      || db.matches.find(match => match.id === body.matchId)?.status === "finished"
+      || db.events.some(event => event.matchId === body.matchId)
+      || (previous?.period && !["Pre-jogo", "Pré-jogo", "Por iniciar"].includes(previous.period)))) {
+      send(res, 409, { error: "Este jogo ja foi iniciado. A ficha e os eventos foram preservados." }); return;
+    }
     if (body.reset && body.matchId) {
       db.events = (db.events || []).filter((event) => event.matchId !== body.matchId);
       db.liveGames ||= {};
@@ -1096,6 +1112,7 @@ async function api(req, res, url) {
     if (db.live.matchId) {
       db.liveGames[db.live.matchId] = db.live;
     }
+    claimMatchDevice(db, body.matchId, deviceId);
     await saveDb(db);
     send(res, 200, { live: db.live, currentMatch: currentMatch(db) });
     return;
@@ -1103,6 +1120,7 @@ async function api(req, res, url) {
 
   if (req.method === "DELETE" && url.pathname.startsWith("/api/live/")) {
     const matchId = decodeURIComponent(url.pathname.replace("/api/live/", ""));
+    assertMatchDevice(db, matchId, deviceId);
     ensureLiveGames(db);
     delete db.liveGames[matchId];
     db.hiddenLiveGames ||= [];
@@ -1117,8 +1135,17 @@ async function api(req, res, url) {
 
   if (req.method === "POST" && url.pathname === "/api/report") {
     const body = await readBody(req);
+    assertMatchDevice(db, body.matchId, deviceId);
     if (body.clear) {
+      const live = db.liveGames?.[body.matchId];
+      if (!live?.liveEnded && db.events.some(event => event.matchId === body.matchId)) {
+        send(res, 409, { error: "Termina o jogo antes de limpar a ficha." }); return;
+      }
       delete db.matchReports[body.matchId];
+      if (!live?.liveEnded) {
+        delete db.liveGames[body.matchId];
+        if (db.live?.matchId === body.matchId) db.live = null;
+      }
     } else {
       const existing = db.matchReports[body.matchId] || {};
       db.matchReports[body.matchId] = {
@@ -1127,6 +1154,7 @@ async function api(req, res, url) {
         updatedAt: new Date().toISOString(),
         createdAt: existing.createdAt || new Date().toISOString(),
       };
+      claimMatchDevice(db, body.matchId, deviceId);
     }
     await saveDb(db);
     send(res, 200, { report: db.matchReports[body.matchId] || null });
@@ -1135,7 +1163,9 @@ async function api(req, res, url) {
 
   if (req.method === "POST" && url.pathname === "/api/events") {
     const body = await readBody(req);
-    const matchId = body.matchId || db.live?.matchId;
+    const matchId = body.matchId;
+    if (!matchId || !db.matches.some(match => match.id === matchId)) { send(res, 400, { error: "Indica o jogo do evento." }); return; }
+    assertMatchDevice(db, matchId, deviceId);
     const matchLive = db.liveGames?.[matchId] || (db.live?.matchId === matchId ? db.live : null);
     if (body.team !== "Sistema") {
       if (!matchLive || !["1ª Parte", "2ª Parte"].includes(matchLive.period || "") || matchLive.liveEnded) {
@@ -1144,9 +1174,9 @@ async function api(req, res, url) {
       }
     }
     const event = {
-      id: `evt_${Date.now()}`,
+      id: `evt_${randomUUID()}`,
       matchId,
-      period: body.period || matchLive?.period || db.live?.period || "Jogo",
+      period: matchLive?.period || body.period || "Jogo",
       type: body.type,
       team: body.team || "Casa Pia",
       playerId: body.playerId || "",
@@ -1157,15 +1187,16 @@ async function api(req, res, url) {
       outPlayerName: body.outPlayerName || "",
       inPlayerId: body.inPlayerId || "",
       inPlayerName: body.inPlayerName || "",
-      cornersFor: db.live?.cornersFor || 0,
-      cornersAgainst: db.live?.cornersAgainst || 0,
+      cornersFor: matchLive?.cornersFor || 0,
+      cornersAgainst: matchLive?.cornersAgainst || 0,
       notes: body.notes || "",
       createdAt: new Date().toISOString(),
     };
     db.events.unshift(event);
     applyEventToLive(db, event);
-    event.cornersFor = db.live?.cornersFor || 0;
-    event.cornersAgainst = db.live?.cornersAgainst || 0;
+    event.cornersFor = db.liveGames[matchId]?.cornersFor || 0;
+    event.cornersAgainst = db.liveGames[matchId]?.cornersAgainst || 0;
+    claimMatchDevice(db, matchId, deviceId);
     await saveDb(db);
     send(res, 201, { ...db, event, currentMatch: currentMatch(db) });
     return;
@@ -1174,6 +1205,7 @@ async function api(req, res, url) {
   if (req.method === "DELETE" && url.pathname.startsWith("/api/events/")) {
     const eventId = decodeURIComponent(url.pathname.replace("/api/events/", ""));
     const removed = db.events.find((event) => event.id === eventId);
+    if (removed) assertMatchDevice(db, removed.matchId, deviceId);
     const before = db.events.length;
     db.events = db.events.filter((event) => event.id !== eventId);
     if (removed?.matchId) recomputeLiveFromEvents(db, removed.matchId);
@@ -1251,6 +1283,7 @@ async function api(req, res, url) {
       goalsAgainst,
       status: goalsFor === null || goalsAgainst === null ? "scheduled" : "finished",
       source: "MANUAL",
+      calendarLinkDeclined: body.calendarLinkDeclined === true || existingMatch?.calendarLinkDeclined === true,
       createdBy: String(body.createdBy || "").trim(),
       createdAt: db.matches.find((item) => item.id === id)?.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -1301,7 +1334,7 @@ const server = http.createServer(async (req, res) => {
     else await staticFile(req, res, url);
   } catch (error) {
     console.error(error);
-    send(res, 500, { error: error.message || "Erro no servidor" });
+    send(res, error.statusCode || 500, { error: error.message || "Erro no servidor" });
   }
 });
 
@@ -1352,4 +1385,10 @@ server.listen(PORT, () => {
   if (ZEROZERO_AUTO_SYNC_MINUTES) console.log(`Sincronização ZeroZero ativa: ${ZEROZERO_AUTO_SYNC_MINUTES} min`);
   startAutoSync();
   startZerozeroAutoSync();
+  const checkExpired = () => withDatabaseLock(async () => {
+    try { await loadDb(); }
+    catch (error) { console.error("Falha no fecho automatico dos jogos:", error.message); }
+  });
+  void checkExpired();
+  setInterval(checkExpired, 60 * 1000).unref();
 });
