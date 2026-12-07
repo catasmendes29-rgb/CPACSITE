@@ -7,6 +7,10 @@ const SHEETS = { Sub19: ["Sub19", 11], Sub17: ["Sub17", 11], Sub15: ["Sub15", 11
 const pad = value => String(value).padStart(2, "0");
 const text = value => String(value ?? "").trim();
 const key = value => text(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const opponentKey = value => {
+  const normalized = key(value);
+  return normalized === "crleoesportosalvo" ? "leoesportosalvo" : normalized;
+};
 
 function dateValue(value, date1904) {
   let y, m, d;
@@ -75,11 +79,20 @@ export function mergeCalendar(db, calendar) {
   const deleted = new Set(db.deletedMatchIds || []);
   for (const incoming of calendar.matches) {
     if (deleted.has(incoming.id)) continue;
+    const identified = db.matches.find(match => match.id === incoming.id);
+    if (incoming.previousCompetition && identified?.competition === incoming.previousCompetition
+      && identified.level === incoming.level && identified.season === incoming.season
+      && identified.date === incoming.date && identified.venue === incoming.venue
+      && opponentKey(identified.opponent) === opponentKey(incoming.opponent)) {
+      identified.competition = incoming.competition;
+      changed = true;
+    }
     const sameFixture = match => match.level === incoming.level
       && matchFormat(match.level, match, db.matchReports?.[match.id]) === incoming.format
-      && key(match.opponent) === key(incoming.opponent) && match.venue === incoming.venue
+      && opponentKey(match.opponent) === opponentKey(incoming.opponent) && match.venue === incoming.venue
       && match.season === incoming.season && match.competition === incoming.competition;
     const manualCandidates = db.matches.filter(match => match.id !== incoming.id
+      && !match.calendarLinkDeclined
       && (match.source === "MANUAL" || match.id.startsWith("manual_")) && sameFixture(match)
       && (match.date || (Number.isFinite(Date.parse(match.createdAt)) ? lisbonToday(new Date(match.createdAt)) : "")) === incoming.date);
     const placeholder = db.matches.find(match => match.id === incoming.id);
@@ -89,7 +102,7 @@ export function mergeCalendar(db, calendar) {
     const manual = manualCandidates.length === 1 ? manualCandidates[0] : null;
     // Link only an unambiguous fixture; never discard a second game's sporting records.
     const uniqueDay = manual && calendar.matches.filter(match => match.date === incoming.date && match.level === incoming.level
-      && match.format === incoming.format && key(match.opponent) === key(incoming.opponent)
+      && match.format === incoming.format && opponentKey(match.opponent) === opponentKey(incoming.opponent)
       && match.venue === incoming.venue && match.competition === incoming.competition).length === 1;
     if (manual && unused && uniqueDay) {
       if (manual.calendarId !== incoming.id || !manual.date || placeholder) {
@@ -107,8 +120,9 @@ export function mergeCalendar(db, calendar) {
       continue;
     }
     const existing = db.matches.find(match => match.id === incoming.id || (match.date === incoming.date
+      && !match.calendarLinkDeclined && match.season === incoming.season
       && match.level === incoming.level && matchFormat(match.level, match, db.matchReports?.[match.id]) === incoming.format
-      && key(match.opponent) === key(incoming.opponent) && match.venue === incoming.venue
+      && opponentKey(match.opponent) === opponentKey(incoming.opponent) && match.venue === incoming.venue
       && (!match.competition || match.competition === "Jogo manual" || match.competition === incoming.competition)));
     if (!existing) {
       db.matches.push({ ...incoming });
