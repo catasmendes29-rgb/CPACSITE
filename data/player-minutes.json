@@ -1,0 +1,1325 @@
+{
+  "source": "Minutos jogados.xlsx / CPACW_SUB19_REPORT.html",
+  "records": [
+    {
+      "playerName": "Bruna",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Bruna",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Bruna",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Bruna",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Bruna",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Beatriz Amoroso",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Beatriz Amoroso",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Beatriz Amoroso",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Beatriz Amoroso",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Lana Monteiro",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Lana Monteiro",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Lana Monteiro",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Margarida Alves",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Margarida Alves",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Nicole Cunha",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 83,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Nicole Cunha",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Nicole Cunha",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Nicole Cunha",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 79,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Nicole Cunha",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 85,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Nicole Cunha",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Nicole Cunha",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Joana Moutela",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Joana Moutela",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Joana Moutela",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Joana Moutela",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 39,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Joana Moutela",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 5,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Joana Moutela",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Joana Moutela",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 25,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Eliana Rodrigues",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Eliana Rodrigues",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Eliana Rodrigues",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 21,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Eliana Rodrigues",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Eliana Rodrigues",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Eliana Rodrigues",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 15,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Beatriz Correia",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Beatriz Correia",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 23,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Beatriz Correia",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 6,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Beatriz Correia",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Joana Sousa",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 79,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Joana Sousa",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 67,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Joana Sousa",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 67,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Joana Sousa",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 30,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Maria Coelho",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Maria Coelho",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Maria Coelho",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Maria Coelho",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 55,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Maria Coelho",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Maria Coelho",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 60,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Matilde Santos",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Santos",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 31,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Santos",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 33,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Santos",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 11,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Santos",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 15,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Santos",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 14,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Santos",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 30,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Nicole Mate",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Nicole Mate",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Nicole Mate",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Nicole Mate",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 39,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Nicole Mate",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Nicole Mate",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Francisca Cordeiro",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Francisca Cordeiro",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 59,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Francisca Cordeiro",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 69,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Francisca Cordeiro",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 51,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Francisca Cordeiro",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 75,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Francisca Cordeiro",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 76,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Francisca Cordeiro",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 60,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Cardoso",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 11,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Inês Cardoso",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Cardoso",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Cardoso",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 84,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Cardoso",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 85,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Cardoso",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Cardoso",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 60,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Dias",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Dias",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Dias",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Dias",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 65,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Saiegh",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Saiegh",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Saiegh",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Saiegh",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Saiegh",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Saiegh",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Inês Saiegh",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Madalena Silva",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Madalena Silva",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Madalena Silva",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 69,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Madalena Silva",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Madalena Silva",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Madalena Silva",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Mia Aboubakr",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Mia Aboubakr",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Mia Aboubakr",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Mia Aboubakr",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Mia Aboubakr",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luísa Fernandes",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luísa Fernandes",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 59,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luísa Fernandes",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luísa Fernandes",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luísa Fernandes",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luísa Fernandes",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 69,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luísa Fernandes",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 75,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Matilde Silva",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Silva",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 31,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Silva",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 21,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Silva",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Matilde Silva",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Joana Rodrigues",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Joana Rodrigues",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Marcia Santinhos",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Marcia Santinhos",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Marcia Santinhos",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Marcia Santinhos",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 6,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Marcia Santinhos",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 5,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Marcia Santinhos",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 0,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Marcia Santinhos",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 30,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Luciana Varela",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luciana Varela",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luciana Varela",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 57,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luciana Varela",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 51,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luciana Varela",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luciana Varela",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Luciana Varela",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Violeta Saraiva",
+      "level": "Sub19",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "opponent": "FC ALVERCA",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 7,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Violeta Saraiva",
+      "level": "Sub19",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "opponent": "SRD Negrais",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 45,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Violeta Saraiva",
+      "level": "Sub19",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "opponent": "GD Samora Correia",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Violeta Saraiva",
+      "level": "Sub19",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "opponent": "CR Leões Porto Salvo",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 84,
+      "role": "Titular"
+    },
+    {
+      "playerName": "Violeta Saraiva",
+      "level": "Sub19",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "opponent": "Real SC",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 35,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Violeta Saraiva",
+      "level": "Sub19",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "opponent": "ADRC Os Xavelhas",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 21,
+      "role": "Suplente"
+    },
+    {
+      "playerName": "Violeta Saraiva",
+      "level": "Sub19",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "opponent": "SU Sintrense",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão",
+      "minutes": 90,
+      "role": "Titular"
+    }
+  ]
+}
