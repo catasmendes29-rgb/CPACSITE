@@ -30,7 +30,7 @@ export function playerMatchHistory(db, player, season = "all", competition = "al
       level: match.level,
       role: starter ? "Titular" : bench ? "Suplente" : "Participante",
       minutes: imported?.minutes ?? "",
-      played: Boolean(started && (starter || entered || (!bench && involvement) || count("Golo") > 0 || relevantGoals.some(event => matchesPlayer(event.assistId) || matchesPlayer(event.assistName)) || events.some(event => event.type === "Substituição" && (matchesPlayer(event.outPlayerId) || matchesPlayer(event.outPlayerName))))),
+      played: Boolean(started && (Number(imported?.minutes) > 0 || starter || entered || (!bench && involvement) || count("Golo") > 0 || relevantGoals.some(event => matchesPlayer(event.assistId) || matchesPlayer(event.assistName)) || events.some(event => event.type === "Substituição" && (matchesPlayer(event.outPlayerId) || matchesPlayer(event.outPlayerName))))),
       goals: tracked || relevantGoals.length ? count("Golo") : imported?.goals || 0,
       assists: tracked || relevantGoals.length ? relevantGoals.filter(event => matchesPlayer(event.assistId) || matchesPlayer(event.assistName)).length : imported?.assists || 0,
       yellows: tracked || events.some(event => event.type === "Cartão amarelo") ? count("Cartão amarelo") : imported?.yellows || 0,
