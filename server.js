@@ -9,6 +9,7 @@ import { applyMatchControl, closeExpiredMatches } from "./src/live/matchControls
 import { assertMatchDevice, claimMatchDevice } from "./src/live/delegateAccess.js";
 import { MATCH_TEAMS, availableFormats, matchFormat, competitionDefinition } from "./public/matchFormats.js";
 import { mergeCalendar } from "./src/calendar/calendar.js";
+import { mergePlayerMinutes } from "./src/players/playerMinutes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4173);
@@ -37,6 +38,14 @@ let driveRestorePromise;
 let databaseQueue = Promise.resolve();
 let bundledCalendar;
 let bundledPlayerPhotos;
+let bundledPlayerMinutes;
+async function mergeBundledPlayerMinutes(db) {
+  if (bundledPlayerMinutes === undefined) {
+    const file = path.join(__dirname, "data", "player-minutes.json");
+    bundledPlayerMinutes = await exists(file) ? JSON.parse(await readFile(file, "utf8")) : null;
+  }
+  return bundledPlayerMinutes ? mergePlayerMinutes(db, bundledPlayerMinutes) : false;
+}
 async function mergeBundledPlayerPhotos(db) {
   if (bundledPlayerPhotos === undefined) {
     const file = path.join(__dirname, "data", "player-photos.json");
@@ -794,7 +803,8 @@ async function loadDb() {
   const changedExpired = closeExpiredMatches(db);
   const changedResults = syncFinishedLiveResults(db);
   const changedCalendar = await mergeBundledCalendar(db);
-  if (changedReset || changedShape || changedPhotos || changedSeed || changedExpired || changedResults || changedCalendar) {
+  const changedMinutes = await mergeBundledPlayerMinutes(db);
+  if (changedReset || changedShape || changedPhotos || changedSeed || changedExpired || changedResults || changedCalendar || changedMinutes) {
     db.meta.migratedAt = new Date().toISOString();
     await saveDb(db);
   }
