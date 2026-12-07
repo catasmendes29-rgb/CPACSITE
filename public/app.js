@@ -29,7 +29,7 @@ const state = {
   delegateRevision: 0,
 };
 
-import { playerMatchHistory } from "./playerHistory.js?v=20261016-sub13-views2";
+import { playerMatchHistory } from "./playerHistory.js?v=20261207-minutes";
 import { createDelegateSession } from "./delegateSession.js?v=20261105-devices1";
 import { upcomingMatches, calendarDate, lisbonToday, calendarChoices, calendarMatchesOnDate, sortMatchHistory } from "./calendarView.js?v=20261207-history";
 import { MATCH_TEAMS, TEAM_VIEWS, teamView, matchesTeamView, availableFormats, matchFormat, competitionOptions, competitionDefinition, competitionLabel } from "./matchFormats.js?v=20261016-sub13-views2";
