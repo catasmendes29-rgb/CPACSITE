@@ -797,6 +797,35 @@ textarea {
   border-color: rgba(155,128,54,0.55);
 }
 
+.zerozero-review-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 14px 0;
+}
+.zerozero-review-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #444;
+}
+.zerozero-review-row input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  flex: 0 0 20px;
+  accent-color: var(--gold);
+}
+.zerozero-review-row small { display: block; color: #eee; margin-top: 5px; }
+#zerozeroReviewResults { overflow-wrap: anywhere; }
+#zerozeroReviewStatus { color: #eee; margin: 10px 0; }
+#applyZerozeroReview[hidden] { display: none; }
+.result-lineup { margin: 20px 0; }
+.result-lineup .chip-list { overflow-wrap: anywhere; }
+#matchAdminContent .mini-pitch .photo-dot { width: min(17%, 86px); }
+#matchAdminContent .mini-pitch .photo-dot small { max-width: 100%; }
+
 .result-timeline article {
   padding: 12px;
   border-left: 3px solid var(--gold);
