@@ -122,7 +122,6 @@ function mergeMatches(existing = [], incoming = [], deletedIds = []) {
   const byId = new Map(existing.map((match) => [match.id, match]));
   incoming.forEach((match) => {
     if (deleted.has(match.id)) return;
-    if (byId.get(match.id)?.resultSource === "delegate") return;
     byId.set(match.id, { ...(byId.get(match.id) || {}), ...match });
   });
   return [...byId.values()].sort((a, b) =>
@@ -133,6 +132,7 @@ function mergeMatches(existing = [], incoming = [], deletedIds = []) {
 async function fetchTeam(team, epocaId) {
   const url = `https://www.zerozero.pt/equipa/casa-pia-ac/${team.zerozeroId}/jogos?epoca_id=${epocaId}`;
   const response = await fetch(url, {
+    signal: AbortSignal.timeout(20000),
     headers: {
       Accept: "text/html",
       "User-Agent": "CasaPiaACLive/1.0 resultados-clube",
