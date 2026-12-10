@@ -21,12 +21,12 @@ export function mergePlayerMinutes(db, supplement) {
     if (existing) {
       existing.minutes = record.minutes;
       existing.matchId ||= match.id;
-      existing.minutesSource = supplement.source;
+      existing.minutesSource = record.source || supplement.source;
     } else {
       player.history.push({ matchId: match.id, season: match.season, competition: match.competition,
         level: match.level, format: match.format || 11, opponent: match.opponent,
         date: match.date, round: match.round, minutes: record.minutes, role: record.role,
-        played: record.minutes > 0, minutesSource: supplement.source });
+        played: record.minutes > 0, minutesSource: record.source || supplement.source });
     }
     changed = true;
   }
