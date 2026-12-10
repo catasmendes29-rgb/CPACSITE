@@ -1,0 +1,168 @@
+{
+  "matches": [
+    {
+      "revision": "sub19-first-phase-round-1-20261207",
+      "matchId": "manual_b5afc354-6f9a-43ff-a27e-cba813f5e59b",
+      "level": "Sub19",
+      "season": "2026/2027",
+      "opponent": "FC ALVERCA",
+      "fields": {
+        "round": "1"
+      }
+    },
+    {
+      "revision": "sub19-first-phase-round-2-20261207",
+      "matchId": "manual_3a3ace96-9c51-4a8f-8112-6d06a60f8e4a",
+      "level": "Sub19",
+      "season": "2026/2027",
+      "opponent": "SRD Negrais",
+      "fields": {
+        "round": "2"
+      }
+    },
+    {
+      "revision": "sub19-first-phase-round-3-20261207",
+      "matchId": "manual_255687ba-7fd0-413d-8745-5ec8bc5a2287",
+      "level": "Sub19",
+      "season": "2026/2027",
+      "opponent": "GD Samora Correia",
+      "fields": {
+        "round": "3"
+      }
+    },
+    {
+      "revision": "sub19-first-phase-round-4-20261207",
+      "matchId": "manual_c7e0a19c-c2ba-4124-95ee-eba5230ba348",
+      "level": "Sub19",
+      "season": "2026/2027",
+      "opponent": "CR Leões Porto Salvo",
+      "fields": {
+        "round": "4"
+      }
+    },
+    {
+      "revision": "sub19-first-phase-round-5-20261207",
+      "matchId": "calendar_b3fc72b13111cfa7a1ad",
+      "level": "Sub19",
+      "season": "2026/2027",
+      "opponent": "Real SC",
+      "fields": {
+        "round": "5"
+      }
+    },
+    {
+      "revision": "sub19-first-phase-round-6-20261207",
+      "matchId": "calendar_489bdb29ac0f24d82a5b",
+      "level": "Sub19",
+      "season": "2026/2027",
+      "opponent": "ADRC Os Xavelhas",
+      "fields": {
+        "round": "6"
+      }
+    },
+    {
+      "revision": "sub19-first-phase-round-7-20261207",
+      "matchId": "calendar_31a483b3cd6b421ad6d7",
+      "level": "Sub19",
+      "season": "2026/2027",
+      "opponent": "SU Sintrense",
+      "fields": {
+        "round": "7"
+      }
+    },
+    {
+      "revision": "sub15-estoril-confirmed-20261207-v1",
+      "matchId": "calendar_f07c873611e2c55dd596",
+      "level": "Sub15",
+      "season": "2026/2027",
+      "opponent": "Estoril Praia",
+      "sourceUrl": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-estoril-praia/12740711",
+      "fields": {
+        "round": "8",
+        "venue": "Casa",
+        "homeTeam": "Casa Pia AC",
+        "awayTeam": "Estoril Praia",
+        "stadium": "Estádio Pina Manique n.º 2",
+        "time": "18:00",
+        "goalsFor": 3,
+        "goalsAgainst": 4,
+        "status": "finished"
+      },
+      "liveFields": {
+        "homeScore": 3,
+        "awayScore": 4,
+        "liveEnded": true,
+        "period": "Fim de jogo",
+        "status": "Terminado"
+      },
+      "events": [
+        {
+          "id": "evt_zz_12740711_1",
+          "team": "Casa Pia",
+          "type": "Golo",
+          "playerName": "Rita Moura",
+          "minute": 5
+        },
+        {
+          "id": "evt_zz_12740711_2",
+          "team": "Adversário",
+          "type": "Golo",
+          "playerName": "Matilde Mata",
+          "minute": 8
+        },
+        {
+          "id": "evt_zz_12740711_3",
+          "team": "Casa Pia",
+          "type": "Golo",
+          "playerName": "Margarida Oliveira",
+          "minute": 14
+        },
+        {
+          "id": "evt_zz_12740711_4",
+          "team": "Casa Pia",
+          "type": "Cartão amarelo",
+          "playerName": "Mariana Correia",
+          "minute": 20,
+          "playerLevel": "Sub17"
+        },
+        {
+          "id": "evt_zz_12740711_5",
+          "team": "Adversário",
+          "type": "Golo",
+          "playerName": "Joana Coveira",
+          "minute": 29
+        },
+        {
+          "id": "evt_zz_12740711_6",
+          "team": "Casa Pia",
+          "type": "Golo",
+          "playerName": "Joana Dias",
+          "playerLevel": "Sub13",
+          "sourcePlayerName": "Jota",
+          "minute": 57
+        },
+        {
+          "id": "evt_zz_12740711_7",
+          "team": "Adversário",
+          "type": "Golo",
+          "playerName": "Rita Ascenção",
+          "minute": 68
+        },
+        {
+          "id": "evt_zz_12740711_8",
+          "team": "Adversário",
+          "type": "Cartão amarelo",
+          "playerName": "Rita Ascenção",
+          "minute": 73
+        },
+        {
+          "id": "evt_zz_12740711_9",
+          "team": "Adversário",
+          "type": "Golo",
+          "playerName": "Rita Ascenção",
+          "minute": 75
+        }
+      ]
+    }
+  ]
+}
