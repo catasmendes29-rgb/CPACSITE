@@ -1320,6 +1320,226 @@
       "competition": "Campeonato Nacional Sub19 - II Divisão",
       "minutes": 90,
       "role": "Titular"
+    },
+    {
+      "playerName": "Bruna",
+      "minutes": 90,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Inês Saiegh",
+      "minutes": 90,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Luísa Fernandes",
+      "minutes": 90,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Inês Dias",
+      "minutes": 90,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Madalena Silva",
+      "minutes": 90,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Mia Aboubakr",
+      "minutes": 90,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Luciana Varela",
+      "minutes": 82,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Maria Coelho",
+      "minutes": 90,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Inês Cardoso",
+      "minutes": 90,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Violeta Saraiva",
+      "minutes": 67,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Nicole Cunha",
+      "minutes": 78,
+      "role": "Titular",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Beatriz Amoroso",
+      "minutes": 0,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Matilde Silva",
+      "minutes": 0,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Marcia Santinhos",
+      "minutes": 0,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Joana Moutela",
+      "minutes": 0,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Joana Rodrigues",
+      "minutes": 0,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Nicole Mate",
+      "minutes": 12,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Eliana Rodrigues",
+      "minutes": 0,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Matilde Santos",
+      "minutes": 8,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
+    },
+    {
+      "playerName": "Francisca Cordeiro",
+      "minutes": 23,
+      "role": "Suplente",
+      "level": "Sub19",
+      "matchId": "manual_f92766ae-8fb3-4aba-baf9-864c6791db04",
+      "opponent": "Tondela",
+      "season": "2026/2027",
+      "competition": "Campeonato Nacional Sub19 - II Divisão - 2.ª Fase",
+      "source": "https://www.zerozero.pt/jogo/2026-12-05-casa-pia-ac-cd-tondela/12894948"
     }
   ]
 }
