@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Casa Pia AC Live</title>
-    <link rel="stylesheet" href="/styles.css?v=20261028-calendar-choice2" />
+    <link rel="stylesheet" href="/styles.css?v=20261207-review" />
   </head>
   <body>
     <header class="topbar">
@@ -235,6 +235,15 @@
             <button id="syncZerozero" class="primary">Sincronizar ZeroZero</button>
             <button id="syncZerozeroUntilCurrent">Sincronizar até atualidade</button>
           </div>
+          <div class="zerozero-review-tools">
+            <label>Confirmar acesso Catarina
+              <input id="zerozeroReviewPassword" type="password" autocomplete="current-password" placeholder="Palavra-passe" />
+            </label>
+            <button id="reviewZerozero" class="primary" type="button">Verificar todos os escalões</button>
+          </div>
+          <div id="zerozeroReviewStatus" role="status" aria-live="polite"></div>
+          <div id="zerozeroReviewResults"></div>
+          <button id="applyZerozeroReview" type="button" class="primary" hidden>Aplicar selecionados</button>
           <hr />
           <div class="section-head">
             <div>
@@ -380,6 +389,6 @@
       </section>
     </div>
 
-    <script type="module" src="/app.js?v=20261207-player-minutes"></script>
+    <script type="module" src="/app.js?v=20261207-zerozero-review"></script>
   </body>
 </html>
