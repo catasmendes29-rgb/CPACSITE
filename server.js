@@ -1,11 +1,13 @@
 import http from "node:http";
 import { copyFile, readFile, writeFile, mkdir, stat } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash, timingSafeEqual } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { syncZerozeroResults } from "./src/zerozero/zerozeroSync.js";
+import { syncZerozeroResults, fetchZerozeroMatches } from "./src/zerozero/zerozeroSync.js";
+import { buildZerozeroReview, applyZerozeroReview } from "./src/zerozero/zerozeroReview.js";
 import { createDriveStore } from "./src/drive/driveStore.js";
 import { applyMatchControl, closeExpiredMatches } from "./src/live/matchControls.js";
+import { mergeMatchCorrections } from "./src/live/matchCorrections.js";
 import { assertMatchDevice, claimMatchDevice } from "./src/live/delegateAccess.js";
 import { MATCH_TEAMS, availableFormats, matchFormat, competitionDefinition } from "./public/matchFormats.js";
 import { mergeCalendar } from "./src/calendar/calendar.js";
@@ -36,9 +38,26 @@ let lastZerozeroSync = null;
 const driveStore = createDriveStore({ fileId: process.env.GOOGLE_DRIVE_FILE_ID, credentialsJson: process.env.GOOGLE_SERVICE_ACCOUNT_JSON });
 let driveRestorePromise;
 let databaseQueue = Promise.resolve();
+const zerozeroReviews = new Map();
+function requireReviewAdmin(req) {
+  const expected = process.env.CPAC_ADMIN_PASSWORD;
+  if (!expected) throw Object.assign(new Error("Configura CPAC_ADMIN_PASSWORD no Render para ativar a verificacao da Catarina."), { statusCode: 503 });
+  const digest = value => createHash('sha256').update(String(value || '')).digest();
+  if (!timingSafeEqual(digest(req.headers['x-admin-password']), digest(expected))) {
+    throw Object.assign(new Error("Palavra-passe da Catarina invalida."), { statusCode: 403 });
+  }
+}
 let bundledCalendar;
 let bundledPlayerPhotos;
 let bundledPlayerMinutes;
+let bundledMatchCorrections;
+async function mergeBundledMatchCorrections(db) {
+  if (bundledMatchCorrections === undefined) {
+    const file = path.join(__dirname, "data", "match-corrections.json");
+    bundledMatchCorrections = await exists(file) ? JSON.parse(await readFile(file, "utf8")) : null;
+  }
+  return bundledMatchCorrections ? mergeMatchCorrections(db, bundledMatchCorrections) : false;
+}
 async function mergeBundledPlayerMinutes(db) {
   if (bundledPlayerMinutes === undefined) {
     const file = path.join(__dirname, "data", "player-minutes.json");
@@ -800,11 +819,13 @@ async function loadDb() {
   const changedShape = ensureBaseShape(db);
   const changedPhotos = await mergeBundledPlayerPhotos(db);
   const changedSeed = await mergeBundledSeasonSeed(db);
+  const changedCorrections = await mergeBundledMatchCorrections(db);
   const changedExpired = closeExpiredMatches(db);
   const changedResults = syncFinishedLiveResults(db);
   const changedCalendar = await mergeBundledCalendar(db);
   const changedMinutes = await mergeBundledPlayerMinutes(db);
-  if (changedReset || changedShape || changedPhotos || changedSeed || changedExpired || changedResults || changedCalendar || changedMinutes) {
+  if (changedReset || changedShape || changedPhotos || changedSeed || changedCorrections || changedExpired || changedResults || changedCalendar || changedMinutes) {
+    if (changedCorrections) await backupDb("correcoes-confirmadas");
     db.meta.migratedAt = new Date().toISOString();
     await saveDb(db);
   }
@@ -1059,6 +1080,40 @@ async function api(req, res, url) {
     return;
   }
 
+  if (req.method === "POST" && url.pathname === "/api/zerozero-review") {
+    requireReviewAdmin(req);
+    const body = await readBody(req);
+    const season = String(body.season || '');
+    if (!/^20\d{2}\/20\d{2}$/.test(season) || Number(season.slice(5)) !== Number(season.slice(0, 4)) + 1) {
+      send(res, 400, { error: 'Seleciona uma epoca valida.' }); return;
+    }
+    const sources = [], warnings = [];
+    for (const level of ['Sub13', 'Sub15', 'Sub17', 'Sub19']) {
+      try { sources.push(...(await fetchZerozeroMatches({ season, levels: [level] })).matches); }
+      catch (error) { warnings.push(`${level}: ${error.message}`); }
+    }
+    const review = buildZerozeroReview(db, sources, season);
+    review.warnings.push(...warnings, 'Sub13 Futebol de 7: sem fonte ZeroZero configurada; mantido sem alteracoes.');
+    review.id = randomUUID();
+    review.createdAt = Date.now();
+    for (const [id, item] of zerozeroReviews) if (Date.now() - item.createdAt > 15 * 60 * 1000) zerozeroReviews.delete(id);
+    if (zerozeroReviews.size >= 20) zerozeroReviews.delete(zerozeroReviews.keys().next().value);
+    zerozeroReviews.set(review.id, review);
+    send(res, 200, review); return;
+  }
+  if (req.method === 'POST' && url.pathname === '/api/zerozero-review/apply') {
+    requireReviewAdmin(req);
+    const body = await readBody(req);
+    const review = zerozeroReviews.get(body.reviewId);
+    if (!review || Date.now() - review.createdAt > 15 * 60 * 1000 || !Array.isArray(body.matchIds)) {
+      send(res, 409, { error: 'Verificacao expirada. Volta a verificar antes de aplicar.' }); return;
+    }
+    await backupDb('antes-verificacao-zerozero');
+    const report = applyZerozeroReview(db, review, body.matchIds);
+    if (report.changed.length) await saveDb(db);
+    zerozeroReviews.delete(review.id);
+    send(res, 200, { report, db }); return;
+  }
   if (req.method === "POST" && url.pathname === "/api/sync-zerozero") {
     const body = await readBody(req);
     try {
