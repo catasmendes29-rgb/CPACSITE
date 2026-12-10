@@ -31,6 +31,7 @@ const state = {
 
 import { playerMatchHistory } from "./playerHistory.js?v=20261207-minutes";
 import { createDelegateSession } from "./delegateSession.js?v=20261105-devices1";
+import { chronologicalEvents } from "./eventChronology.js?v=20261207";
 import { upcomingMatches, calendarDate, lisbonToday, calendarChoices, calendarMatchesOnDate, sortMatchHistory } from "./calendarView.js?v=20261207-history";
 import { MATCH_TEAMS, TEAM_VIEWS, teamView, matchesTeamView, availableFormats, matchFormat, competitionOptions, competitionDefinition, competitionLabel } from "./matchFormats.js?v=20261016-sub13-views2";
 
@@ -51,6 +52,7 @@ const delegateTeams = MATCH_TEAMS;
 let delegateStorage;
 try { delegateStorage = window.localStorage; } catch {}
 const delegateSession = createDelegateSession(delegateStorage);
+let zerozeroReview = null;
 
 async function request(route, options = {}) {
   const { silentError = false, ...fetchOptions } = options;
@@ -298,6 +300,12 @@ function renderAuth() {
   $("#delegateContent").hidden = !canDelegate();
   const syncPanel = $("#excelSyncPanel");
   if (syncPanel) syncPanel.hidden = !isAdmin();
+  if (!isAdmin()) {
+    zerozeroReview = null;
+    if ($('#zerozeroReviewPassword')) $('#zerozeroReviewPassword').value = '';
+    if ($('#zerozeroReviewResults')) $('#zerozeroReviewResults').innerHTML = '';
+    if ($('#applyZerozeroReview')) $('#applyZerozeroReview').hidden = true;
+  }
 }
 
 function renderDelegateMode() {
@@ -909,15 +917,15 @@ function renderTimeline() {
   const eventLog = $("#eventChronology");
   const matchId = state.liveDetailMatchId || state.db.live?.matchId;
   const eventsNewest = state.db.events.filter((event) => event.matchId === matchId).slice(0, 50);
-  const eventsChronological = [...eventsNewest].reverse();
-  const delegateEvents = selectedMatchEvents().slice(0, 50).reverse();
+  const eventsChronological = chronologicalEvents(eventsNewest);
+  const delegateEvents = chronologicalEvents(selectedMatchEvents().slice(0, 50));
   if (timeline) timeline.innerHTML = eventsChronological.length ? "" : "<p>Sem eventos registados neste jogo.</p>";
   if (eventLog) eventLog.innerHTML = delegateEvents.length ? "" : "<p>Sem eventos registados neste jogo.</p>";
 
   if (timeline) eventsChronological.forEach((event, index) => {
     const item = document.createElement("div");
     item.className = `timeline-item ${eventClass(event)}`;
-    item.innerHTML = `<strong>#${index + 1}</strong>${eventMarkup(event)}`;
+    item.innerHTML = `<strong>${Number.isFinite(event.minute) ? `${event.minute}′` : `#${index + 1}`}</strong>${eventMarkup(event)}`;
     timeline.append(item);
   });
 
@@ -934,6 +942,9 @@ function renderTimeline() {
 
 function levelSummary(level) {
   const matches = filteredDataMatches(level);
+  if (isAdmin() && !zerozeroReview && !$('#zerozeroReviewResults').innerHTML && state.db.meta.zerozeroReviewHistory?.[0]) {
+    reviewSummary(state.db.meta.zerozeroReviewHistory[0]);
+  }
   const finished = matches.filter((m) => m.goalsFor !== null && m.goalsAgainst !== null);
   const scheduled = matches.length - finished.length;
   const wins = finished.filter((m) => m.goalsFor > m.goalsAgainst).length;
@@ -1213,12 +1224,16 @@ function showMatchAdmin(matchId) {
       ${match.time ? `<div><dt>Hora</dt><dd>${escapeHtml(match.time)}</dd></div>` : ""}
       ${match.stadium ? `<div><dt>Campo</dt><dd>${escapeHtml(match.stadium)}</dd></div>` : ""}
     </dl>
+    <section class="result-lineup" aria-label="Ficha de jogo guardada">
+      <h3>${matchFormat(match.level, match, report || {}) === 11 ? 'Onze inicial e banco' : 'Titulares e banco'}</h3>
+      ${savedLineupMarkup(match, report)}
+    </section>
     ${canDelegate() && match.status !== "finished" && match.goalsFor == null && match.goalsAgainst == null ? `<button class="primary prepare-calendar-match" data-match-id="${escapeHtml(match.id)}">${report ? "Ver ficha de jogo" : "Preparar ficha de jogo"}</button>` : ""}
     <h3>Cronologia de eventos</h3>
-    <div class="timeline result-timeline">${events.slice().sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || ""))).map(event => `
+    <div class="timeline result-timeline">${chronologicalEvents(events).map(event => `
       <article class="${eventClass(event)}">
         <strong>${escapeHtml(event.team === "Sistema" ? event.type : `${event.type} · ${eventDescription(event)}`)}</strong>
-        <small>${[event.period, event.createdAt ? formatDateTime(event.createdAt) : ""].filter(Boolean).map(escapeHtml).join(" · ")}</small>
+        <small>${[Number.isFinite(event.minute) ? `${event.minute} min` : event.period, event.source === 'ZEROZERO' ? 'ZeroZero' : event.createdAt ? formatDateTime(event.createdAt) : ""].filter(Boolean).map(escapeHtml).join(" · ")}</small>
       </article>
     `).join("") || "<p>Sem eventos registados neste jogo.</p>"}</div>
     ${isAdmin() ? `<p class="modal-note">Apagar remove o jogo, a ficha e os eventos.</p><button class="danger delete-match" data-match-id="${escapeHtml(match.id)}">Apagar jogo</button>` : ""}
@@ -1268,15 +1283,20 @@ function renderLiveDetailSheets() {
   const matchId = state.liveDetailMatchId || state.db.live?.matchId;
   const lineup = $("#liveLineupSheet");
   if (!lineup || !matchId) return;
-  const report = state.db.matchReports[matchId] || {};
+  const report = state.db.matchReports[matchId];
   const match = matchById(matchId);
+  lineup.innerHTML = savedLineupMarkup(match, report);
+}
+
+function savedLineupMarkup(match, report) {
+  if (!report) return "<p>Sem ficha de jogo guardada.</p>";
   const total = matchFormat(match?.level, match || {}, report);
-  const starters = report.starters || [];
-  lineup.innerHTML = `
-    <h3>Tática ${report.tactic || "-"}</h3>
+  const starters = report.lineupSlots?.length ? report.lineupSlots : report.starters || [];
+  return `
+    <h3>Tática ${escapeHtml(report.tactic || "-")}</h3>
     ${pitchMarkup(starters, report.tactic, total, { withPhotos: true, level: match?.level })}
     <p><strong>Suplentes</strong></p>
-    <div class="chip-list">${(report.bench || []).map((name) => `<span>${name}</span>`).join("") || "<span>Sem banco guardado</span>"}</div>
+    <div class="chip-list">${(report.bench || []).map((name) => `<span>${escapeHtml(name)}</span>`).join("") || "<span>Sem banco guardado</span>"}</div>
   `;
 }
 
@@ -1999,6 +2019,69 @@ $("#reloadSource")?.addEventListener("click", async () => {
     $("#syncStatus").textContent = "Este botao so funciona no computador/servidor que tem acesso ao Excel local.";
     throw error;
   }
+});
+
+function reviewScore(item) {
+  return item.goalsFor == null || item.goalsAgainst == null ? 'Por jogar' : `${item.goalsFor}-${item.goalsAgainst}`;
+}
+function reviewSummary(report) {
+  $('#zerozeroReviewResults').innerHTML = `<h3>Alterações · ${escapeHtml(report.season)}</h3>
+    <p>${report.changed.length} ${report.changed.length === 1 ? 'jogo atualizado' : 'jogos atualizados'} · ${escapeHtml(formatDateTime(report.at))}</p>
+    <ul>${report.changed.map(change => `<li>${escapeHtml(change.level)} · ${escapeHtml(change.opponent)}:
+      ${escapeHtml(reviewScore(change.before))} → ${escapeHtml(reviewScore(change.after))}
+      · ${escapeHtml(change.before.venue || '-')} → ${escapeHtml(change.after.venue || '-')}
+      · jornada ${escapeHtml(change.after.round || '-')}</li>`).join('')}</ul>
+    ${report.skipped?.length ? `<p>${report.skipped.length} jogos mudaram entretanto e não foram alterados. Volta a verificar.</p>` : ''}`;
+}
+$('#reviewZerozero')?.addEventListener('click', async () => {
+  if (!isAdmin()) return;
+  const password = $('#zerozeroReviewPassword').value;
+  if (!password) { $('#zerozeroReviewPassword').focus(); return; }
+  const button = $('#reviewZerozero');
+  button.disabled = true;
+  zerozeroReview = null;
+  $('#applyZerozeroReview').hidden = true;
+  $('#zerozeroReviewResults').innerHTML = '';
+  const season = selectedSyncSeason();
+  $('#zerozeroReviewStatus').textContent = `A verificar todos os escalões · ${season}...`;
+  try {
+    const review = await request('/api/zerozero-review', { method: 'POST', silentError: true,
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Password': password }, body: JSON.stringify({ season }) });
+    if (!isAdmin()) return;
+    zerozeroReview = review;
+    $('#zerozeroReviewStatus').textContent = `${review.checked} resultados consultados · ${review.changes.length} propostas. Nenhum jogo foi alterado.`;
+    $('#zerozeroReviewResults').innerHTML = `<h3>Revisão · ${escapeHtml(season)}</h3>
+      ${review.changes.map(change => `<label class="zerozero-review-row">
+        <input type="checkbox" data-review-id="${escapeHtml(change.matchId)}" ${change.kind === 'missing' ? 'checked' : ''} />
+        <span><strong>${escapeHtml(change.level)} · ${escapeHtml(change.opponent)}</strong>
+        <small>${escapeHtml(calendarDate(change.date))} · ${escapeHtml(reviewScore(change.before))} → ${escapeHtml(reviewScore(change.after))}
+        · ${escapeHtml(change.before.venue || '-')} → ${escapeHtml(change.after.venue || '-')}
+        · jornada ${escapeHtml(change.before.round || '-')} → ${escapeHtml(change.after.round || '-')}</small></span></label>`).join('')}
+      ${review.warnings.length ? `<details><summary>Avisos (${review.warnings.length})</summary><ul>${review.warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul></details>` : ''}`;
+    $('#applyZerozeroReview').hidden = !review.changes.length;
+  } catch (error) { $('#zerozeroReviewStatus').textContent = error.message; }
+  finally { button.disabled = false; }
+});
+$('#applyZerozeroReview')?.addEventListener('click', async () => {
+  if (!isAdmin() || !zerozeroReview) return;
+  const matchIds = [...document.querySelectorAll('[data-review-id]:checked')].map(input => input.dataset.reviewId);
+  if (!matchIds.length || !confirm(`Aplicar as alterações selecionadas em ${matchIds.length} jogos? As fichas e os eventos existentes serão mantidos.`)) return;
+  const button = $('#applyZerozeroReview');
+  button.disabled = true;
+  $('#reviewZerozero').disabled = true;
+  $('#zerozeroReviewStatus').textContent = 'A guardar as alterações confirmadas...';
+  try {
+    const result = await request('/api/zerozero-review/apply', { method: 'POST', silentError: true,
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Password': $('#zerozeroReviewPassword').value },
+      body: JSON.stringify({ reviewId: zerozeroReview.id, matchIds }) });
+    keepResultFilters(() => applyFreshDb(result.db));
+    zerozeroReview = null;
+    if (!isAdmin()) return;
+    reviewSummary(result.report);
+    $('#zerozeroReviewStatus').textContent = 'Verificação concluída. Fichas e eventos preservados.';
+    button.hidden = true;
+  } catch (error) { $('#zerozeroReviewStatus').textContent = error.message; }
+  finally { button.disabled = false; $('#reviewZerozero').disabled = false; }
 });
 
 $("#syncZerozeroDryRun")?.addEventListener("click", async () => {
